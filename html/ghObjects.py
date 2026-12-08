@@ -296,9 +296,9 @@ class resourceSpawn:
 					favInfo = '-'
 
 				if self.units > 0:
-					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"><span style="line-height:40px;font-weight:bold;">'+ghShared.getNumberAbbr(self.units)+'</span></div>'
+					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;border:1px solid #ccc;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"><span style="line-height:40px;font-weight:bold;">'+ghShared.getNumberAbbr(self.units)+'</span></div>'
 				else:
-					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"></div>'
+					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;border:1px solid #ccc;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"></div>'
 
 			if formatStyle == 0:
 				# resource update information
@@ -673,6 +673,8 @@ class resourceSpawn:
 		# add waypoints indicator
 		if self.maxWaypointConc != None:
 			result += '<td><a href="' + ghShared.BASE_SCRIPT_URL + 'resource.py/'+str(self.spawnGalaxy)+'/'+self.spawnName+'"><img src="/images/waypointMarker.png" alt="waypoint marker" title="waypoint(s) available (best is ' + str(self.maxWaypointConc) + '%)" width="20" /></a></td>'
+		if self.unavailable:
+			result += '<td><img src="/images/xRed16.png" /></a></td>'
 		result += "</tr>"
 
 		return result
