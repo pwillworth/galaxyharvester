@@ -240,7 +240,7 @@ class resourceSpawn:
 			result += '    <div style="margin-bottom:4px;text-align:left;"><span style="font-size: 12px;font-weight: bold;"><a href="' + ghShared.BASE_SCRIPT_URL + 'resource.py/'+str(self.spawnGalaxy)+'/'+self.spawnName+'" class="nameLink">'+self.spawnName+'</a></span>'
 		if (currentUser != ''):
 			if formatStyle != 2 and (reputation >= ghShared.MIN_REP_VALS['EDIT_RESOURCE_STATS_TYPE'] or currentUser == self.enteredBy or admin):
-				result += '  <a alt="Edit Stats" style="cursor: pointer;" onclick="editStats(this, \''+self.spawnName+'\');">[Edit]</a>'
+				result += '  <a alt="Edit Stats" style="cursor: pointer;" onclick="editStats(\'\', this, \''+self.spawnName+'\');">[Edit]</a>'
 			if formatStyle != 1 and (reputation >= ghShared.MIN_REP_VALS['REMOVE_RESOURCE'] or currentUser == self.enteredBy or admin):
 				if formatStyle == 2:
 					result += '  <div style="width:100px;float:right;"><input type="checkbox" id="chkRemove_' + self.spawnName + '" />Remove</div>'
@@ -314,7 +314,7 @@ class resourceSpawn:
 					result += '  <img src="/images/checkGreen16.png" alt="Verified" title="Verified" /><span style="vertical-align:4px;">' + ghShared.timeAgo(self.verified) + ' ago by <a href="' + ghShared.BASE_SCRIPT_URL + 'user.py/'+self.verifiedBy+'">'+self.verifiedBy+'</a></span>'
 				else:
 					if (self.unavailable == None and currentUser != '' and reputation >= ghShared.MIN_REP_VALS['VERIFY_RESOURCE']):
-						result += '  <span id="cont_verify_'+self.spawnName+'"><img src="/images/checkGrey16.png" alt="Not Verified" title="Not Verified" /><span style="vertical-align:4px;"><a alt="Verify Resource" style="cursor: pointer;" onclick="quickAdd(null, \''+self.spawnName+'\');">[Verify]</a></span></span>'
+						result += '  <span id="cont_verify_'+self.spawnName+'"><img src="/images/checkGrey16.png" alt="Not Verified" title="Not Verified" /><span style="vertical-align:4px;"><a alt="Verify Resource" style="cursor: pointer;" onclick="quickAdd(\'\', null, \''+self.spawnName+'\');">[Verify]</a></span></span>'
 				# unavailable
 				result += '  </div><div class="inlineBlock" style="width:32%;float:right;">'
 				if (self.unavailable != None):
