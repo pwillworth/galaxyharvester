@@ -118,7 +118,7 @@ if (perPage.isdigit() != True):
 if (sort == "time"):
     orderStr = " ORDER BY entered DESC"
 else:
-    orderStr = " ORDER BY rank DESC"
+    orderStr = " ORDER BY frank DESC"
 
 filterStr = " WHERE feedbackState = 1"
 if (lastItem != ""):
@@ -145,7 +145,7 @@ if (errstr == ""):
 	conn = dbShared.ghConn()
 	# open list of feedback
 	cursor = conn.cursor()
-	cursor.execute("SELECT tFeedback.feedbackID, tFeedback.entered, tFeedback.userID, feedback, pictureName, (SELECT IFNULL(SUM(vote),0) FROM tFeedbackVotes WHERE tFeedbackVotes.feedbackID = tFeedback.feedbackID) * 1.0 + ((DATEDIFF(CURDATE(), tFeedback.entered) + (TIME_TO_SEC(tFeedback.entered)/86400)) / 9999999) AS rank" + joinCols + " FROM tFeedback LEFT JOIN tUsers ON tFeedback.userID = tUsers.userID" + joinStr + filterStr + orderStr + " LIMIT " + str(perPage) + ";")
+	cursor.execute("SELECT tFeedback.feedbackID, tFeedback.entered, tFeedback.userID, feedback, pictureName, (SELECT IFNULL(SUM(vote),0) FROM tFeedbackVotes WHERE tFeedbackVotes.feedbackID = tFeedback.feedbackID) * 1.0 + ((DATEDIFF(CURDATE(), tFeedback.entered) + (TIME_TO_SEC(tFeedback.entered)/86400)) / 9999999) AS frank" + joinCols + " FROM tFeedback LEFT JOIN tUsers ON tFeedback.userID = tUsers.userID" + joinStr + filterStr + orderStr + " LIMIT " + str(perPage) + ";")
 
 	row = cursor.fetchone()
 	while row != None:
