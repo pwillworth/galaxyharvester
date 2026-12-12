@@ -25,14 +25,12 @@ COPY html ./html
 COPY scripts ./scripts
 COPY *.py ./
 
-# allow temp folder to be written to (blog, etc.)
-RUN chmod 777 /var/www/html/temp
+# allow images folders to be written to
+RUN chmod 777 /var/www/html/images/users /var/www/html/images/schematics
 
 # use container name as mysql host
 RUN sed -i 's/localhost/galaxyharvester-db/g' ./dbInfo.py
 
-# update base URL for blog to use port 8888
-RUN sed -i 's/localhost\/blog.py/localhost:8888\/blog.py/g' ./kukkaisvoima_settings.py
 
 EXPOSE 80
 COPY .docker/run.sh ./run.sh

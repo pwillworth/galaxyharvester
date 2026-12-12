@@ -20,7 +20,6 @@ $(document).ready(function() {
       refreshSurveying();
       refreshHarvesting();
 {% endif %}
-    $("#newsList").load("/blog.py/smy");
     $("#topCurrentCount").load(BASE_SCRIPT_URL + "ghStats.py",{statID:"currentSpawns",galaxy:$("#galaxySel").val()});
     $("#harvesterDataC").load(BASE_SCRIPT_URL + "getHarvesterData.py",{period:"current",galaxy:$("#galaxySel").val()},function(){$("#addBusyImgTHC").css("display","none");});
     $("#topAllCount").load(BASE_SCRIPT_URL + "ghStats.py",{statID:"totalSpawns",galaxy:$("#galaxySel").val()});
@@ -180,10 +179,6 @@ function refreshHarvesting() {
 {% else %}
 	    <div id="quickAddMask"></div>
 {% endif %}
-    </div>
-    <div id="recentNews" class="ghWidgetBox">
-      <div class="boxHeader">Latest News from the <a href="/blog.py">GH Blog</a></div>
-      <div id="newsList"></div>
     </div>
     <div id="otherLinks" class="ghWidgetBox">
     <div class="boxHeader">Other Links</div>
