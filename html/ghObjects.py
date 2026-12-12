@@ -296,9 +296,9 @@ class resourceSpawn:
 					favInfo = '-'
 
 				if self.units > 0:
-					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"><span style="line-height:40px;font-weight:bold;">'+ghShared.getNumberAbbr(self.units)+'</span></div>'
+					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;border:1px solid #ccc;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"><span style="line-height:40px;font-weight:bold;">'+ghShared.getNumberAbbr(self.units)+'</span></div>'
 				else:
-					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"></div>'
+					result += '<div title="Click to toggle favorite group" style="float:right;width:32px;height:32px;margin:4px;border:1px solid #ccc;cursor:pointer;background-image: url(\'/images/'+favImage+'\');background-size: 32px 32px;background-repeat: no-repeat;" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \''+favInfo+'\');"></div>'
 
 			if formatStyle == 0:
 				# resource update information
@@ -669,10 +669,13 @@ class resourceSpawn:
 		result += '<tr id="svy_cont_'+self.spawnName+'" name="svy_cont_'+self.spawnName+'" class="statRow">'
 		result += '  <td><img style="width:16px;height:16px;cursor:pointer;" src="/images/resources/underground_liquid.png" title="Click to toggle favorite group" onclick="favoritePicker(this, \''+str(self.spawnID)+'\', '+str(self.spawnGalaxy)+', \''+self.spawnName+'\', \'survey\');"></td>'
 		result += '    <td style="width:90px;"><span style="font-size: 12px;font-weight: bold;"><a href="' + ghShared.BASE_SCRIPT_URL + 'resource.py/'+str(self.spawnGalaxy)+'/'+self.spawnName+'" class="nameLink">'+self.spawnName+'</a></td>'
+		result += '    <td><img style="width:16px;height:16px;" src="/images/resources/'+self.containerType+'.png" title="'+self.resourceTypeName+'"></td>'
 		result += '    <td>'+self.getPlanetBar()+'</td>'
 		# add waypoints indicator
 		if self.maxWaypointConc != None:
-			result += '<td><a href="' + ghShared.BASE_SCRIPT_URL + 'resource.py/'+str(self.spawnGalaxy)+'/'+self.spawnName+'"><img src="/images/waypointMarker.png" alt="waypoint marker" title="waypoint(s) available (best is ' + str(self.maxWaypointConc) + '%)" width="20" /></a></td>'
+			result += '  <td><a href="' + ghShared.BASE_SCRIPT_URL + 'resource.py/'+str(self.spawnGalaxy)+'/'+self.spawnName+'"><img src="/images/waypointMarker.png" alt="waypoint marker" title="waypoint(s) available (best is ' + str(self.maxWaypointConc) + '%)" width="20" /></a></td>'
+		if self.unavailable:
+			result += '<td><img src="/images/xRed16.png" /></a></td>'
 		result += "</tr>"
 
 		return result
