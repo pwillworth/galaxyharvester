@@ -18,10 +18,17 @@ $(document).ready(function() {
         $(".window").hide();
     });
     var a = $('#adminUserAdd').autocomplete({
-	      serviceUrl:BASE_SCRIPT_URL + "getUserNames.py",
-        maxHeight:200,
-        width:200,
-        onSelect: function(value,data) {addAdmin(value);$('#adminUserAdd').val('')}
+	    source: function( request, response ) {
+				$.ajax({
+				url: `${BASE_SCRIPT_URL}getUserNames.py`,
+				dataType: "json",
+				data: { query: request.term },
+				success: function( data ) {
+					response( data ); // pass suggestions back to the widget
+				}
+				});
+			},
+      onSelect: function(value,data) {addAdmin(value);$('#adminUserAdd').val('')}
     });
 
     if (currentGalaxyId != "new") {

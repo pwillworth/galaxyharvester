@@ -69,7 +69,7 @@ if errstr == '':
         
 		cursor.close()
 	conn.close()
-	print(json.dumps({'query': q, 'suggestions': spawns}))
+	print(json.dumps(spawns))
 else:
 	print(errstr)
 

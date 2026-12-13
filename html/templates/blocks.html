@@ -4,10 +4,11 @@
 <meta property="og:site_name" content="Galaxy Harvester">
 <link rel="stylesheet" type="text/css" href="/style/ghCore.css" media="screen" />
 <link rel="stylesheet" type="text/css" href="/style/themes/{{ uiTheme }}.css" media="screen" />
-<link rel="stylesheet" type="text/css" href="/style/autocomplete.css" media="screen" />
+<link rel="stylesheet" href="/style/jquery-ui.min.css" />
+<link rel="stylesheet" href="/style/jquery-ui.theme.min.css" />
 <script src="/js/ghShared.js" type="text/javascript"></script>
-<script src="/js/jquery.min.js"></script>
-<script src="/js/jquery.autocomplete-min.js"></script>
+<script src="/js/jquery-4.1.0.min.js"></script>
+<script src="/js/jquery-ui-1.14.2.min.js"></script>
 {% if ( enableCAPTCHA ) %}
 <script src="https://www.google.com/recaptcha/api.js"></script>
 {% endif %}
@@ -265,10 +266,17 @@
 	<script type="text/javascript">
 	$(document).ready(function() {
 	    var a = $('#wpSpawn').autocomplete({
-	        serviceUrl:'getSpawnNames.py',
-	        maxHeight:200,
-	        width:200,
-	        params: {galaxy: $("#galaxySel").val()},
+	        source: function( request, response ) {
+				$.ajax({
+				url: "getSpawnNames.py",
+				dataType: "json",
+				data: {galaxy: $("#galaxySel").val(), query: request.term },
+				success: function( data ) {
+					response( data ); // pass suggestions back to the widget
+				}
+				});
+			},
+			appendTo: "#waypointDialog",
 	        onSelect: function(value,data) {checkResourceType(value);}
 	    });
 	});

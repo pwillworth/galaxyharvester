@@ -15,10 +15,16 @@ $(document).ready(function() {
 {% if loggedin == 1 %}
 	    loadAlerts('{{ linkappend }}');
 	    var a = $('#findSpawn').autocomplete({
-	        serviceUrl:'getSpawnNames.py',
-	        maxHeight:200,
-	        width:200,
-	        params: {galaxy: $("#galaxySel").val()}
+	        source: function( request, response ) {
+				$.ajax({
+				url: "getSpawnNames.py",
+				dataType: "json",
+				data: {galaxy: $("#galaxySel").val(), query: request.term },
+				success: function( data ) {
+					response( data ); // pass suggestions back to the widget
+				}
+				});
+			},
 	    });
 	    loadDespawnAlerts('{{ linkappend }}');
       loadProfessionFavs();

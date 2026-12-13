@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><title>My Resources - Galaxy Harvester</title>
 {{ blocks.commonResources(uiTheme, enableCAPTCHA) }}
-<script src="/js/jquery-ui-1.8.20.custom.min.js"></script>
 <script type="text/javascript">
 $(document).ready(function() {
     var rgroup = getQueryVar("rgroup");
@@ -27,10 +26,16 @@ $(document).ready(function() {
         $(".window").hide();
     });
     var b = $('#findSpawn').autocomplete({
-        serviceUrl:'getSpawnNames.py',
-        maxHeight:200,
-        width:200,
-        params: {galaxy: $("#galaxySel").val(), unavailable: "on"}
+        source: function( request, response ) {
+            $.ajax({
+            url: "getSpawnNames.py",
+            dataType: "json",
+            data: {galaxy: $("#galaxySel").val(), query: request.term },
+            success: function( data ) {
+                response( data ); // pass suggestions back to the widget
+            }
+            });
+        }
     });
 {% if loggedin == 1 %}
 	$("#profSel").val(getCookie("schemPickerProfSel"));

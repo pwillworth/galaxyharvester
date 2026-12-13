@@ -76,6 +76,9 @@ function refreshHarvesting() {
       }
   });
 }
+function filterResources() {
+    $("#newResourceData").load(BASE_SCRIPT_URL + "getLatestResources.py",{galaxy:$("#galaxySel").val()},function(){$("#addBusyImgNR").css("display","none");});
+}
 </script>
 {{ blocks.pageTracker() }}
 </head>

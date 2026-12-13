@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 
- Copyright 2020 Paul Willworth <ioscode@gmail.com>
+ Copyright 2026 Paul Willworth <ioscode@gmail.com>
 
  This file is part of Galaxy Harvester.
 
@@ -19,13 +19,9 @@
  along with Galaxy Harvester.  If not, see <http://www.gnu.org/licenses/>.
 
 """
-import os
-import sys
-from http import cookies
-import dbSession
 import dbShared
 import cgi
-import pymysql
+
 try:
 	import json
 except ImportError:
@@ -63,7 +59,7 @@ if errstr == '':
         
 		cursor.close()
 	conn.close()
-	print(json.dumps({'query': q, 'suggestions': users}))
+	print(json.dumps(users))
 else:
 	print(errstr)
 

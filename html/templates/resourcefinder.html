@@ -32,10 +32,16 @@ $(document).ready(function() {
     }
     setQualityControls();
 	var a = $("#userBy").autocomplete({
-	    serviceUrl:BASE_SCRIPT_URL + "getUserNames.py",
-	    maxHeight:100,
-	    width:120,
-	    params: {galaxy: $("#galaxySel").val()}
+        source: function( request, response ) {
+            $.ajax({
+            url: "getUserNames.py",
+            dataType: "json",
+            data: { query: request.term },
+            success: function( data ) {
+                response( data ); // pass suggestions back to the widget
+            }
+            });
+        }
 	});
     $("#typeSel").load(BASE_SCRIPT_URL + "getResourceTypeList.py", {galaxy:-1});
     $(".window .close").click(function(e) {
