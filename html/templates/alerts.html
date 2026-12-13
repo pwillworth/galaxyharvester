@@ -58,7 +58,7 @@ function loadSchematicFavs() {
     return false;
 }
 function setTGlist(rownum) {
-    if ($("#oType" + rownum).attr("checked") == "checked") {
+    if (document.querySelector('input[name="oResTG' + rownum + '"]:checked').value == "ByType") {
         $("#typeGroupSel"+rownum).load("getResourceTypeList.py", {galaxy:$("#galaxySel").val()}, function() {$(this).val($(this).attr("tag"));maskStats(this);});
     } else {
         $("#typeGroupSel"+rownum).load("getResourceGroupList.py", function() {$(this).val($(this).attr("tag"));maskStats(this);});

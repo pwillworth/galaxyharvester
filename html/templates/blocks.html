@@ -247,7 +247,7 @@
 	    <td><span id="concentrationEntry"><input type="text" name="wpConcentration" tabindex="23" size="4" maxlength="4" id="wpConcentration" onchange="valInteger(this, document.getElementById('conInf'));" />%</span><select name="creatureHealth" id="creatureHealth" tabIndex=21 style="display:none;" title="Select the health of creatures harvested at this waypoint." onchange="setConcentration(this.value)"><option value="100" selected="selected">Fat and Healthy</option><option value="80">Medium</option><option value="60">Scrawny</option><option value="40">Skinny</option></select></td>
 	    <td><span id="conInf" class="formMsg">Enter a valid interger between 0 and 100</td></tr>
 	    <tr style="visibility:hidden;"><td align="right">For Sale?: </td>
-	    <td><input type="checkbox" id="oForSale" tabindex=24 title="Post waypoint for sale." onchange="if($(this).attr('checked')==true){$('#wpPrice').removeAttr('disabled');}else{$('#wpPrice').attr('disabled',true);}" /> Price:<input type="text" name="wpPrice" tabindex="23" size="12" maxlength="16" id="wpPrice" disabled="disabled" /></td>
+	    <td><input type="checkbox" id="oForSale" tabindex=24 title="Post waypoint for sale." onchange="if($(this).prop('checked')==true){$('#wpPrice').removeAttr('disabled');}else{$('#wpPrice').attr('disabled',true);}" /> Price:<input type="text" name="wpPrice" tabindex="23" size="12" maxlength="16" id="wpPrice" disabled="disabled" /></td>
 	    <td><span id="priceInf" class="formMsg">numbers only.</span><br /></td></tr>
 	    <tr><td align="right">Name/Desc: </td>
 	    <td colspan="2"><input type="text" name="wpName" tabindex="25" size="50" maxlength="254" id="wpName" onchange="valMinLength(this, document.getElementById('nameInf'),1);" /></td></tr>

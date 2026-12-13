@@ -7,14 +7,14 @@ $(document).ready(function() {
     $("#galaxySel").val(getCookie("galaxy",defaultGalaxy));
     groupBy = getCookie("schemListGroup");
     if (groupBy == "prof") {
-        $("#oProf").attr("checked", true);
-        $("#oTab").removeAttr("checked");
-        $("#oFavorite").removeAttr("checked");
+        $("#oProf").prop("checked", true);
+        $("#oTab").prop("checked", false);
+        $("#oFavorite").prop("checked", false);
     }
     if (groupBy == "favorite") {
-      $("#oFavorite").attr("checked", true);
-      $("#oProf").removeAttr("checked");
-      $("#oTab").removeAttr("checked");
+      $("#oFavorite").prop("checked", true);
+      $("#oProf").prop("checked", false);
+      $("#oTab").prop("checked", false);
     }
 
 {% if schematicID == 'index' %}
@@ -47,10 +47,9 @@ $(document).ready(function() {
 	        getTypeRes();
 	    }
 	    if (getCookie("schemFindMethod") == "type") {
-	        $("#oType").attr("checked", "checked");
+	        $("#oType").prop("checked", true);
 	        $("#resGroup").attr("disabled","disabled");
 	    } else {
-	        //$("#oGroup").attr("checked");
 	        $("#resType").attr("disabled","disabled");
 	    }
 	    if (getCookie("schemFindGroup")) $("#resGroup").val(getCookie("schemFindGroup"));
@@ -65,10 +64,10 @@ $(document).ready(function() {
 		    $("#copyFromSchem").load(BASE_SCRIPT_URL + "getSchematicsWithImages.py",{
 		    schematicID: "{{ schematicID }}"});
 		    if (getCookie("compareCurrent", true) == "false") {
-				$("#compareCurrent").attr("checked",false);
+				$("#compareCurrent").prop("checked", false);
 			}
 		    if (getCookie("compareAll", true) == "false") {
-				$("#compareAll").attr("checked",false);
+				$("#compareAll").prop("checked", false);
 			}
 	{% endif %}
 {% endif %}
@@ -87,7 +86,7 @@ $(document).ready(function() {
 	    $("#busyImgFindSchem").css("display","block");
 	    var rg = "";
 	    var rt = "";
-	    if ($("#oGroup").attr("checked") == "checked") {
+	    if (document.querySelector('input[name="oFindType"]:checked').value == "ByGroup") {
 	        $("#resType").attr("disabled","disabled");
 	        $("#resGroup").removeAttr("disabled");
 	        setCookie("schemFindMethod","group",30);
@@ -155,12 +154,12 @@ $(document).ready(function() {
   }
   // Customize add schematic screen based on detail entry option
   function updateDetailsOption() {
-    if ($("#oDetailsCopy").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oDetails"]:checked').value == "DetailsCopy") {
         $("#schemLuaFile").css("display","none");
         $("#schemCopy").css("display","block");
         $("#schematicNameInput").css("display","block");
         setCookie("schemDetailsGroup","DetailsCopy",7);
-    } else if ($("#oDetailsLua").attr("checked") == "checked") {
+    } else if (document.querySelector('input[name="oDetails"]:checked').value == "DetailsLua") {
       $("#schemLuaFile").css("display","block");
       $("#schemCopy").css("display","none");
       $("#schematicNameInput").css("display","none");
@@ -175,11 +174,11 @@ $(document).ready(function() {
 {% endif %}
 function refreshSchematics() {
     var groupBy = "prof";
-    if ($("#oProf").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oSelectType"]:checked').value == "ByProf") {
         $("#tabSel").css("display","none");
         $("#profSel").css("display","block");
         setCookie("schemListGroup","prof",7);
-    } else if ($("#oFavorite").attr("checked") == "checked") {
+    } else if (document.querySelector('input[name="oSelectType"]:checked').value == "ByFavorite") {
       $("#tabSel").css("display","none");
       $("#profSel").css("display","none");
       setCookie("schemListGroup","favorite",7);

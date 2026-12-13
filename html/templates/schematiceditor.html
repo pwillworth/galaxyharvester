@@ -77,12 +77,12 @@ function addSchematicIngredient(objectID, objectName, imagePath) {
 function loadIngredientPicker() {
     $("#busyImgList").css("display","block");
     var ingredientService = "";
-    if ($("#oResType").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oSelectType"]:checked').value == "ByResType") {
       ingredientService = "getResourceTypeList.py";
       $("#tabSel").css("display","none");
       $("#resGroupSel").css("display","block");
       $("#resGroupShortSel").css("display","none");
-    } else if ($("#oResGroup").attr("checked") == "checked") {
+    } else if (document.querySelector('input[name="oSelectType"]:checked').value == "ByResGroup") {
       ingredientService = "getResourceGroupList.py";
       $("#tabSel").css("display","none");
       $("#resGroupSel").css("display","none");

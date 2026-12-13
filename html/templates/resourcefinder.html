@@ -16,7 +16,7 @@ $(document).ready(function() {
         $("#planetSel").val(planet);
     }
     if (getCookie("oFavoriteResourceFinder",false) == "true") {
-        $("#oFavorite").attr("checked",true);
+        $("#oFavorite").prop("checked",true);
     }
     if (rgroup.length > 1) {
         $("#resGroup").val(rgroup);
@@ -26,9 +26,9 @@ $(document).ready(function() {
     }
     sortBy = getCookie("resFinderSort");
     if (sortBy == "time") {
-        $("#oTime").attr("checked", "checked");
+        $("#oTime").prop("checked", true);
     } else if (sortBy == "quality") {
-        $("#oQuality").attr("checked", "checked");
+        $("#oQuality").prop("checked", true);
     }
     setQualityControls();
 	var a = $("#userBy").autocomplete({
@@ -63,13 +63,13 @@ function filterResources(compare) {
     if (compare == 'undefined') {
 		$("#oCompare").removeAttr("checked");
 	} else {
-	    $("#oCompare").attr("checked","checked");
+	    $("#oCompare").prop("checked", true);
 	}
-    if ($("#oTime").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oViewType"]:checked').value == "ByTime") {
         setCookie("resFinderSort","time",90);
         sortBy = "time";
     }
-    if ($("#oQuality").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oViewType"]:checked').value == "ByQuality") {
         setCookie("resFinderSort","quality",90);
         sortBy = "quality";
     }
@@ -105,10 +105,10 @@ function moreResources(lastValue) {
     var maxVals = "";
     var percVals = "";
     var sortBy = "";
-    if ($("#oTime").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oViewType"]:checked').value == "ByTime") {
         sortBy = "time";
     }
-    if ($("#oQuality").attr("checked") == "checked") {
+    if (document.querySelector('input[name="oViewType"]:checked').value == "ByQuality") {
         sortBy = "quality";
     }
     $("#busyImg").css("display","block");
@@ -145,7 +145,7 @@ function moreResources(lastValue) {
         }, "html");
 }
 function setQualityControls() {
-	if ($("#oQuality").attr("checked") == "checked") {
+	if (document.querySelector('input[name="oViewType"]:checked').value == "ByQuality") {
         $(".qualityInput").removeAttr("disabled");
     } else {
         $(".qualityInput").attr("disabled","disabled");

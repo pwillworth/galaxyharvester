@@ -63,13 +63,13 @@ function udOther() {
 		var shareRecipes = document.getElementById("recipeShareSel").value;
     var ign = document.getElementById("inGameInfo").value;
     var alerts = 0;
-    if ($("#oHome").attr("checked") == "checked") {
+    if ($("#oHome").prop("checked")) {
       alerts += 1;
     }
-    if ($("#oEmail").attr("checked") == "checked") {
+    if ($("#oEmail").prop("checked")) {
       alerts += 2;
     }
-    if ($("#oMobile").attr("checked") == "checked") {
+    if ($("#oMobile").prop("checked")) {
       alerts += 4;
     }
     if (ign.length > 255) {

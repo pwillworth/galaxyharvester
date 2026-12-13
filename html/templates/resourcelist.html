@@ -15,7 +15,7 @@ $(document).ready(function() {
       $("#planetSel").val(planet);
     }
     if (getCookie("oFavoriteResourceList",false) == "true") {
-        $("#oFavorite").attr("checked",true);
+        $("#oFavorite").prop("checked",true);
     }
     if (rgroup.length > 1) {
         $("#resGroup").val(rgroup);
@@ -28,9 +28,9 @@ $(document).ready(function() {
     }
     sortBy = getCookie("resListSort");
     if (sortBy == "time" || list == "Entered") {
-        $("#oTime").attr("checked", "checked");
+        $("#oTime").prop("checked", true);
     } else if (sortBy == "stat") {
-        $("#oStat").attr("checked", "checked");
+        $("#oStat").prop("checked", true);
     }
     if (list != "-1") {
         setCookie('resListTimeSel',list,90);
@@ -55,8 +55,8 @@ function filterResources() {
     var sortBy = "";
     const selectedOpt = document.querySelector('input[name="oViewType"]:checked').value;
     if (selectedOpt == "ByTime") {
-        $("#statSel").attr("disabled", true);
-        $("#timeSel").removeAttr("disabled");
+        $("#statSel").prop("disabled", true);
+        $("#timeSel").prop("disabled", false);
         setCookie("resListSort","time",90);
         sortBy = "time" + $("#timeSel").val();
         $("#busyImg").css("display","block");

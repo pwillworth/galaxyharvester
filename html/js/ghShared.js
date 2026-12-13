@@ -1316,7 +1316,7 @@ function loadAlerts(linkappend) {
 						addFilterRow('addAlertTable', fltOrder);
 					}
 					if ($(this).find('fltType').eq(0).text() == "2") {
-						$('#oGroup' + fltOrder).attr("checked","checked");
+						$('#oGroup' + fltOrder).prop('checked', true);
 					}
 					setTGlist(fltOrder);
 					// Set a property with the value first incase it hasn't been populated with options yet
@@ -1324,20 +1324,20 @@ function loadAlerts(linkappend) {
 					$('#typeGroupSel' + fltOrder).val($(this).find('fltValue').eq(0).text());
 					aTypes = $(this).find('alertTypes').eq(0).text();
 					if (aTypes != "1" && aTypes != "3" && aTypes != "5" && aTypes != "7") {
-						$('#oHome' + fltOrder).removeAttr("checked");
+						$('#oHome' + fltOrder).prop('checked', false);
 					} else {
-            $('#oHome' + fltOrder).attr("checked","checked");
-          }
+            			$('#oHome' + fltOrder).prop('checked', true);
+          			}
 					if (aTypes != "2" && aTypes != "3" && aTypes != "6" && aTypes != "7") {
-						$('#oEmail' + fltOrder).removeAttr("checked");
+						$('#oEmail' + fltOrder).prop('checked', false);
 					} else {
-            $('#oEmail' + fltOrder).attr("checked","checked");
-          }
-          if (aTypes != "4" && aTypes != "5" && aTypes != "6" && aTypes != "7") {
-            $('#oMobile' + fltOrder).removeAttr("checked");
-          } else {
-            $('#oMobile' + fltOrder).attr("checked","checked");
-          }
+            			$('#oEmail' + fltOrder).prop('checked', true);
+          			}
+					if (aTypes != "4" && aTypes != "5" && aTypes != "6" && aTypes != "7") {
+						$('#oMobile' + fltOrder).prop('checked', false);
+					} else {
+						$('#oMobile' + fltOrder).prop('checked', true);
+					}
 					if ($(this).find('CRmin').eq(0).text() != "0") {
 						$('#CR' + fltOrder).val($(this).find('CRmin').eq(0).text());
 					}
@@ -1433,18 +1433,18 @@ function updateAlerts(linkappend) {
 				if ( $("#minQuality"+x).val() != null && isNaN(parseInt($("#minQuality"+x).val())) ) {
 					errors += 1;
 				}
-				if ($("#oType" + x).attr("checked") == "checked") {
+				if (document.querySelector('input[name="oResTG' + x + '"]:checked').value == "ByType") {
 					fltType = "1"
 				} else {
 					fltType = "2"
 				}
-				if ($("#oHome" + x).attr("checked") == "checked") {
+				if ($("#oHome" + x).prop("checked")) {
 					alertTypes += 1;
 				}
-				if ($("#oEmail" + x).attr("checked") == "checked") {
+				if ($("#oEmail" + x).prop("checked")) {
 					alertTypes += 2;
 				}
-        if ($("#oMobile" + x).attr("checked") == "checked") {
+        		if ($("#oMobile" + x).prop("checked")) {
 					alertTypes += 4;
 				}
 				orders = orders + "," + x;
@@ -1605,7 +1605,7 @@ function clearAlerts(alertType) {
 
 function loadFeedback() {
 	var sortType = "rank"
-	if ($("#oTime").attr("checked") == "checked") {
+	if (document.querySelector('input[name="oViewType"]:checked').value == "ByTime") {
 		sortType = "time";
 	}
 	$("#feedbackList").load(BASE_SCRIPT_URL + "getFeedback.py",{
@@ -1636,7 +1636,7 @@ function voteFeedback(linkFrom, feedbackID, vote) {
 
 function moreFeedback(lastVal) {
 	var sortType = "rank"
-	if ($("#oTime").attr("checked") == "checked") {
+	if (document.querySelector('input[name="oViewType"]:checked').value == "ByTime") {
 		sortType = "time";
 	}
 	$.get("getFeedback.py",{sort:sortType, perPage:"10", lastItem: lastVal},
