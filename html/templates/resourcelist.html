@@ -53,7 +53,8 @@ $(document).ready(function() {
 function filterResources() {
     $("#busyImg").css("display","block");
     var sortBy = "";
-    if ($("#oTime").attr("checked") == "checked") {
+    const selectedOpt = document.querySelector('input[name="oViewType"]:checked').value;
+    if (selectedOpt == "ByTime") {
         $("#statSel").attr("disabled", true);
         $("#timeSel").removeAttr("disabled");
         setCookie("resListSort","time",90);
@@ -69,7 +70,7 @@ function filterResources() {
             sort: sortBy},
             function() {$("#busyImg").css("display","none");});
         // TODO - add limiting records with more button for time grouping option
-    } else if ($("#oStat").attr("checked") == "checked") {
+    } else if (selectedOpt.value == "ByStat") {
         $("#timeSel").attr("disabled", true);
         $("#statSel").removeAttr("disabled");
         setCookie("resListSort","stat",90);
