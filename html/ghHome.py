@@ -128,7 +128,7 @@ else:
 	galaxyAdmin = 0
 conn.close()
 
-percentOfGoal = totalAmt/33
+percentOfGoal = totalAmt/44
 totalAmt = str(int(totalAmt))
 pictureName = dbShared.getUserAttr(currentUser, 'pictureName')
 print('Content-type: text/html\n')

@@ -1,3 +1,5 @@
 Jinja2
 requests
 pymysql
+legacy-cgi
+simplejson
