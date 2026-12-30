@@ -78,7 +78,7 @@ print('  <ul class="plain">')
 
 cursor = conn.cursor()
 if (cursor):
-	sqlStr1 = 'SELECT galaxyName, website FROM tGalaxy ORDER BY galaxyID DESC' + filterStr
+	sqlStr1 = 'SELECT galaxyName, website FROM tGalaxy WHERE galaxyState=1 ORDER BY galaxyID DESC' + filterStr
 
 	cursor.execute(sqlStr1)
 	row = cursor.fetchone()
