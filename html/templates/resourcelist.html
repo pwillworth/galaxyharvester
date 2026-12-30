@@ -54,6 +54,7 @@ function filterResources() {
     $("#busyImg").css("display","block");
     var sortBy = "";
     const selectedOpt = document.querySelector('input[name="oViewType"]:checked').value;
+    alert(selectedOpt);
     if (selectedOpt == "ByTime") {
         $("#statSel").prop("disabled", true);
         $("#timeSel").prop("disabled", false);
@@ -70,7 +71,7 @@ function filterResources() {
             sort: sortBy},
             function() {$("#busyImg").css("display","none");});
         // TODO - add limiting records with more button for time grouping option
-    } else if (selectedOpt.value == "ByStat") {
+    } else if (selectedOpt == "ByStat") {
         $("#timeSel").prop("disabled", true);
         $("#statSel").prop("disabled", false);
         setCookie("resListSort","stat",90);
@@ -139,9 +140,11 @@ function filterResources() {
   <div id="rightMainContent" class="ghCol">
     <div id="resourceInfo" class="ghWidgetBox">
     <div class="boxHeader" style="height:24px;"><div style="float:left;">Resources Listing</div>
-      <div style="float:right;position:relative;top:0px;">View: <span style="font-weight:normal;"><input type="radio" name="oViewType" id="oResType" value="ByType" checked="checked" onclick="filterResources()" />By Type &nbsp;
+      <div style="float:right;position:relative;top:0px;">View: <span style="font-weight:normal;">
+      <input type="radio" name="oViewType" id="oResType" value="ByType" checked="checked" onclick="filterResources()" />By Type &nbsp;
       <input type="radio" name="oViewType" id="oTime" value="ByTime" onclick="filterResources()" />By Time
-      <select name="timeSel" id="timeSel" onchange="setCookie('resListTimeSel',this.value,90);filterResources();" disabled="disabled"><option value="Entered" selected="selected">Entered</option><option value="Verified">Verified</option><option value="Unavailable">Unavailable</option>
+      <select name="timeSel" id="timeSel" onchange="setCookie('resListTimeSel',this.value,90);filterResources();" disabled="disabled">
+        <option value="Entered" selected="selected">Entered</option><option value="Verified">Verified</option><option value="Unavailable">Unavailable</option>
       </select>&nbsp;
       <input type="radio" name="oViewType" id="oStat" value="ByStat" onclick="filterResources()" />By Stat
       <select name="statSel" id="statSel" onchange="setCookie('resListStatSel',this.value,90);filterResources();" disabled="disabled">
