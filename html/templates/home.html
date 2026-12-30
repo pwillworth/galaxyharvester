@@ -38,6 +38,7 @@ $(document).ready(function() {
         $(".window").hide();
     });
     loadPlanetSel($("#galaxySel option:selected").val(), '', '#wpPlanetSel');
+    refreshRecentGalaxyList();
 });
 function refreshAlerts() {
   $("#alertList").load(BASE_SCRIPT_URL + "getAlerts.py?{{ linkappend }}",{alertTypes: 1},
@@ -78,6 +79,13 @@ function refreshHarvesting() {
 }
 function filterResources() {
     $("#newResourceData").load(BASE_SCRIPT_URL + "getLatestResources.py",{galaxy:$("#galaxySel").val()},function(){$("#addBusyImgNR").css("display","none");});
+}
+function refreshRecentGalaxyList() {
+  $("#recentGalaxiesList").load(BASE_SCRIPT_URL + "getRecentGalaxies.py?{{ linkappend }}",{maxGalaxies: 5},
+    function() {
+      $("#busyImgGalaxies").css("display","none");
+    }
+  );
 }
 </script>
 {{ blocks.pageTracker() }}
@@ -182,6 +190,11 @@ function filterResources() {
 {% else %}
 	    <div id="quickAddMask"></div>
 {% endif %}
+    </div>
+    <div id="playServers" class="ghWidgetBox">
+      <div class="boxHeader">Recent Galaxies Added</div>
+      <div id="recentGalaxiesList"></div>
+	    <div id="busyImgGalaxies" class="lds-ripple"><div></div><div></div></div>
     </div>
     <div id="otherLinks" class="ghWidgetBox">
     <div class="boxHeader">Other Links</div>
