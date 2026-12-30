@@ -71,8 +71,8 @@ function filterResources() {
             function() {$("#busyImg").css("display","none");});
         // TODO - add limiting records with more button for time grouping option
     } else if (selectedOpt.value == "ByStat") {
-        $("#timeSel").attr("disabled", true);
-        $("#statSel").removeAttr("disabled");
+        $("#timeSel").prop("disabled", true);
+        $("#statSel").prop("disabled", false);
         setCookie("resListSort","stat",90);
         sortBy = "stat" + $("#statSel").val();
         $("#busyImg").css("display","block");
@@ -86,8 +86,8 @@ function filterResources() {
             sort: sortBy},
             function() {$("#busyImg").css("display","none");});
     } else {
-        $("#timeSel").attr("disabled", true);
-        $("#statSel").attr("disabled", true);
+        $("#timeSel").prop("disabled", true);
+        $("#statSel").prop("disabled", true);
         setCookie("resListSort","type",90);
         var resData = $("#resourceData");
         // auto expand group if specifically searching for it
