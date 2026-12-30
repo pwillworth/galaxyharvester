@@ -54,7 +54,6 @@ function filterResources() {
     $("#busyImg").css("display","block");
     var sortBy = "";
     const selectedOpt = document.querySelector('input[name="oViewType"]:checked').value;
-    alert(selectedOpt);
     if (selectedOpt == "ByTime") {
         $("#statSel").prop("disabled", true);
         $("#timeSel").prop("disabled", false);
